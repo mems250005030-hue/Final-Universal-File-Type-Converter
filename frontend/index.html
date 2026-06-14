@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal File Type Converter</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">UC</div>
+          <div>
+            <h1>Universal Converter</h1>
+            <p>Secure document and image conversion</p>
+          </div>
+        </div>
+        <div class="session" id="sessionBar"></div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel auth-panel" id="authPanel">
+          <div class="panel-title">
+            <h2 id="authTitle">Sign in</h2>
+            <div class="segmented" aria-label="Authentication mode">
+              <button class="segment active" id="loginTab" type="button">Login</button>
+              <button class="segment" id="registerTab" type="button">Register</button>
+            </div>
+          </div>
+
+          <form class="auth-form" id="authForm">
+            <label>
+              Email
+              <input id="emailInput" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" autocomplete="current-password" minlength="8" required />
+            </label>
+            <button class="primary-button" id="authSubmit" type="submit">Sign in</button>
+          </form>
+        </section>
+
+        <section class="tool-grid hidden" id="appPanel">
+          <section class="panel converter-panel">
+            <div class="panel-title">
+              <div>
+                <h2>Convert file</h2>
+                <p id="formatSummary">Loading formats...</p>
+              </div>
+            </div>
+
+            <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+              <input id="fileInput" type="file" hidden />
+              <div class="drop-icon">+</div>
+              <strong>Drop a file here or browse</strong>
+              <span id="uploadLimitText">Maximum file size applies</span>
+            </div>
+
+            <div class="file-row hidden" id="fileRow">
+              <div>
+                <strong id="fileName">No file selected</strong>
+                <span id="fileMeta"></span>
+              </div>
+              <button class="quiet-button" id="clearFileButton" type="button">Clear</button>
+            </div>
+
+            <div class="convert-controls">
+              <label>
+                Convert to
+                <select id="targetSelect" disabled>
+                  <option value="">Choose a file first</option>
+                </select>
+              </label>
+              <button class="primary-button" id="convertButton" type="button" disabled>Convert</button>
+            </div>
+
+            <div class="progress-panel" id="progressPanel">
+              <div class="progress-track">
+                <span id="progressFill"></span>
+              </div>
+              <ol class="steps" aria-live="polite">
+                <li id="stepUpload">Uploading</li>
+                <li id="stepProcess">Processing</li>
+                <li id="stepReady">Ready</li>
+              </ol>
+            </div>
+
+            <div class="ready-box hidden" id="readyBox">
+              <div>
+                <strong id="readyTitle">Converted file is ready</strong>
+                <span id="readyMeta"></span>
+              </div>
+              <button class="primary-button" id="downloadLatestButton" type="button">Download</button>
+            </div>
+          </section>
+
+          <aside class="panel history-panel">
+            <div class="panel-title">
+              <div>
+                <h2>Conversion history</h2>
+                <p>Files expire automatically after 30 minutes.</p>
+              </div>
+              <button class="quiet-button" id="refreshHistoryButton" type="button">Refresh</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
